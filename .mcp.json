@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agda": {
+      "type": "stdio",
+      "command": "/home/perry/agda-native-air/agda-mcp/dist-newstyle/build/x86_64-linux/ghc-9.10.3/agda-mcp-0.2.0/x/agda-mcp/build/agda-mcp/agda-mcp",
+      "args": ["--cwd", "/home/perry/H-Space-S7/agda-unimath"],
+      "env": { "GHCRTS": "-M8G" }
+    }
+  }
+}

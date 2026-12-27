@@ -1,0 +1,17 @@
+*.agdai
+
+.DS_Store
+*.swp
+*.swo
+
+_build/
+temp/
+output/
+agdaFiles
+*~
+
+*.toc
+*.out
+*.aux
+*.log
+*.pdf

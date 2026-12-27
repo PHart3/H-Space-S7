@@ -1,0 +1,124 @@
+[book]
+title = "agda-unimath"
+description = "A community-driven library of formalized mathematics from a univalent point of view using the dependently typed programming language Agda."
+authors = [
+  "Egbert Rijke",
+  "Elisabeth Stenholm",
+  "Jonathan Prieto-Cubides",
+  "Fredrik Bakke",
+  "others"
+]
+language = "en"
+multilingual = false
+src = "book/src"
+
+[build]
+build-dir = "book"
+create-missing = true
+
+[preprocessor.index]
+
+[preprocessor.links]
+
+[preprocessor.pagetoc]
+
+[preprocessor.katex]
+renderers = ["html"]
+static-css = false
+include-src = false
+block-delimiter = {left = "$$", right = "$$"}
+inline-delimiter = {left = "$", right = "$"}
+macros = "config/latex-macros.txt"
+
+[preprocessor.catppuccin]
+assets_version = "1.2.0" # ! DO NOT EDIT: Managed by `mdbook-catppuccin install`
+
+[preprocessor.git-metadata]
+command = "python3 ./scripts/preprocessor_git_metadata.py"
+contributors_file = "CONTRIBUTORS.toml"
+# Disable by default - it takes a nontrivial amount of time
+# Can be overridden by running
+# `export MDBOOK_PREPROCESSOR__GIT_METADATA__ENABLE=true` in your shell
+enable = false
+# Only show "Content created by" on Agda source files
+attribute_file_extensions = [ ".lagda.md" ]
+# Don't add anything to the "non-content" pages,
+# i.e. top-level markdown files which aren't guides
+suppress_processing = [
+  "docs/ART.md",
+  "docs/CONTRIBUTORS.md",
+  "docs/GRANT-ACKNOWLEDGMENTS.md",
+  "docs/MAINTAINERS.md",
+  "docs/PROJECTS.md",
+  "docs/STATEMENT-OF-INCLUSIVITY.md",
+  "docs/SUMMARY.md",
+  "docs/VISUALIZATION.md"
+]
+sitewide_changes = [
+  "docs/HOME.md"
+]
+recent_changes_count = 5
+recent_sitewide_changes_count = 8
+
+[preprocessor.concepts]
+command = "python3 ./scripts/preprocessor_concepts.py"
+output-file = "book/src/concept_index.json"
+mathswitch-template = "https://mathswitch.xyz/concept/Wd/{wikidata_id}"
+wikidata-template = "https://www.wikidata.org/entity/{wikidata_id}"
+skip-agda = false
+
+[preprocessor.citations]
+command = "python3 ./scripts/preprocessor_citations.py"
+bibtex-file = "references.bib"
+citation-style = "alpha"
+citation-label-style = "custom_alpha"
+error-on-unmatched-keys = true
+error-on-empty-bibliography = true
+before = [ "git-metadata" ]
+
+[output.linkcheck]
+follow-web-links = false
+
+[output.html]
+theme = "website/theme"
+default-theme = "light"
+preferred-dark-theme = "Ayu"
+# The following option is renamed to smart-punctuation in mdbook 0.4.38
+curly-quotes = true
+copy-fonts = true
+additional-css = [
+  "website/css/Agda.css",
+  "website/css/Agda-highlight.css",
+  "website/css/agda-logo.css",
+  "website/css/bibliography.css",
+  "website/theme/catppuccin.css",
+  "website/theme/catppuccin-admonish.css",
+  "website/theme/pagetoc.css",
+]
+additional-js = [
+  "website/js/custom.js",
+  "website/theme/pagetoc.js"
+]
+no-section-label = false
+site-url = "/agda-unimath/"
+git-repository-url = "https://github.com/UniMath/agda-unimath"
+git-repository-icon = "fa-github"
+
+[output.html.print]
+enable = false
+
+[output.html.fold]
+enable = true    # whether or not to enable section folding
+level = 0        # the depth to start folding
+
+[output.html.search]
+enable = true            # enables the search feature
+limit-results = 15       # maximum number of search results
+teaser-word-count = 30   # number of words used for a search result teaser
+use-boolean-and = true   # multiple search terms must all match
+boost-title = 2          # ranking boost factor for matches in headers
+boost-hierarchy = 1      # ranking boost factor for matches in page names
+boost-paragraph = 1      # ranking boost factor for matches in text
+expand = true            # partial words will match longer terms
+heading-split-level = 2  # link results to heading levels
+copy-js = true           # include Javascript code for search

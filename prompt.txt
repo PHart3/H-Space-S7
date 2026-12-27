@@ -1,0 +1,26 @@
+Read AGENTS.md, DAG.md (if it exists), and PROGRESS.md (if it exists).
+
+DAG.md format: for each layer, give:
+<id> | <goal> |
+deps: <ids or none> |
+status: <not started | in progress | done>
+
+If DAG.md does not exist: create it with a DAG of proof layers covering the specification in proofs/ProofOutline.md,
+with every status "not started". Then stop for human review.
+
+Otherwise, on each run:
+0. Let S be the set of layers whose status is "done" right now. Record S in PROGRESS.md before
+   doing anything else. Do not change S during this run.
+1. Pick the first "in progress" layer; if none, the first "not started" layer whose deps are all
+   in S. Set it to "in progress" in DAG.md. If there is no such layer, stop.
+2. Complete that layer. Make sure that Agda successfully type-checks the final goal for the layer.
+   If you discover that the layer can be removed or substantially simplified, first check every
+   layer in DAG.md that depends on it and confirm that the simpler version still serves them.
+   Only then complete the simpler version of the layer. Record the simplification in
+   SIMPLIFICATIONS.md only after the layer's final type-check has succeeded, and state only
+   what the checked code establishes. Update PROGRESS.md and, if applicable, DAG.md.
+3. If stuck, leave the layer "in progress", record the issue in PROGRESS.md, and stop. Note that
+   the fact a layer may take a long time to finish is not reason in itself to declare the run stuck.
+4. Also stop, leaving the layer "in progress" and recording the state and plan in PROGRESS.md,
+   if the user tells you to stop or sets a bound on the run (for example "stop before layer X").
+5. Otherwise set the layer to "done" (it is not added to S) and return to step 1.
