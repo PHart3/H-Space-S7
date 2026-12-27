@@ -29,7 +29,7 @@ The [proof outline](proofs/ProofOutline.md) was written by hand and sets the bas
 ## Engineering notes
 
 - **Progress tracking.** Fable-5.2 tracked its progress in a separate file, [`PROGRESS.md`](PROGRESS.md), to avoid context rot.
-- **Context size.** We auto-compacted the conversation at 350K tokens (see [`run.sh`](run.sh)), since we noticed degraded performance after 200K tokens.
+- **Context size.** We auto-compacted the conversation at 350K tokens (see [`run.sh`](run.sh)) because we noticed degraded performance after 200K tokens.
 - **Machine.** We ran everything on Ubuntu with 16 GB of RAM and a locally installed [agda-native-air](https://github.com/formalverification/agda-native-air) MCP server.
 - **MCP trimmer.** A [hook](.claude/hooks/trim_agda_mcp.py) removes redundant hole information from the output of the Agda MCP server before the agent sees it.
 - **Import pruner.** We used a [faster script](agda-unimath/scripts/remove_unused_imports_fast.py) than agda-unimath's original one for removing unused imports.
