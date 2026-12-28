@@ -1,5 +1,7 @@
 # Simplifications
 
+Author: Fable-5.2
+
 Major simplifications to the prose proofs in `proofs/` found during
 formalization. Every entry is formalized. Entries follow the order of the
 sources.
