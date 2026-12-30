@@ -13,7 +13,7 @@ The proof strategy first builds an associative multiplication on $S^3$ and then 
 
 The [proof outline](proofs/ProofOutline.md) was written by hand and sets the basic proof strategy that the agents were asked to follow. Astra-6.3 wrote the two detailed proof sketches that the outline relies on: [`DifferenceArgument.md`](proofs/DifferenceArgument.md), on the associative multiplication on $S^3$, and [`Imaginaroid.md`](proofs/Imaginaroid.md), on the imaginaroid laws. Fable-5.2 carried out the formalization based on these paper proofs, and [SIMPLIFICATIONS.md](SIMPLIFICATIONS.md) lists the major simplifications it found during formalization.
 
-For a more traditional write-up of this project, see the arXiv paper [*An H-space structure on $S^7$ in homotopy type theory*](https://arxiv.org/abs/2612.45268).
+For a more traditional write-up of this project, see the arXiv paper [*An H-space structure on $`S^7`$ in homotopy type theory*](https://arxiv.org/abs/2612.45268).
 
 ## Repository layout
 
