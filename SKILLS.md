@@ -1,5 +1,7 @@
 # Skills for formalizing in agda-unimath
 
+Author: Fable-5.2
+
 ## Proof design
 
 - **Prove equivalences by comparing universal properties, not by nested
