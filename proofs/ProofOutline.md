@@ -5,7 +5,7 @@ In what follows, "CD" refers to the Buchholtz-Rijke [paper](https://arxiv.org/ab
 
 Here are the main steps making up the proof strategy.
 
-1. Give a pointed equivalence between $S^7$ and $(S^3) \ast (S^3)$ using basic algebraic properties of the join $\ast$.
+1. Give a pointed equivalence between $S^7$ and $S^3 \ast S^3$ using basic algebraic properties of the join $\ast$.
    
 2. Verify Definition 4.8 of CD (which is a sufficient condition to build a noncoherent H-space structure on a join of suspensions).
    
